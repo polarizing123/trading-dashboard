@@ -1,0 +1,1 @@
+export { WatchlistsModule } from './WatchlistsModule';

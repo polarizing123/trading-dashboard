@@ -1,0 +1,161 @@
+.progress-tracker {
+  background: #111111;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  padding: 12px;
+  margin-bottom: 16px;
+  font-family: inherit;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #333333;
+}
+
+.progress-header h3 {
+  margin: 0;
+  font-size: 14px;
+  color: #ffaa00;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.total-duration {
+  font-size: 12px;
+  color: #00ff88;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.progress-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  position: relative;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 170, 0, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(255, 170, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 170, 0, 0);
+  }
+}
+
+.progress-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  animation: slideIn 0.3s ease-out;
+}
+
+.progress-step.completed {
+  background: rgba(0, 255, 136, 0.1);
+  animation: slideIn 0.3s ease-out;
+}
+
+.progress-step.active {
+  background: rgba(255, 170, 0, 0.15);
+  border: 1px solid rgba(255, 170, 0, 0.4);
+  animation: slideIn 0.3s ease-out, pulse 1.5s ease-out;
+}
+
+.progress-step.pending {
+  opacity: 0.5;
+}
+
+.step-indicator {
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.progress-step.completed .step-indicator {
+  color: #00ff88;
+}
+
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.progress-step.active .step-indicator {
+  color: #ffaa00;
+  animation: rotate 2s linear infinite;
+}
+
+.step-content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.step-name {
+  font-size: 12px;
+  color: #ffffff;
+  margin-bottom: 2px;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.step-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.detail-item {
+  font-size: 11px;
+  color: #999999;
+  background: rgba(255, 255, 255, 0.05);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+.step-duration {
+  font-size: 11px;
+  color: #00ff88;
+  font-weight: bold;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+  .progress-tracker {
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  /* Removed mobile-specific font sizes - use user's chosen size */
+}
+

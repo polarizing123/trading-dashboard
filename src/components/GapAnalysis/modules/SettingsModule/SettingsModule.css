@@ -1,0 +1,168 @@
+.settings-module {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #0a0a0a;
+  color: #ffffff;
+  overflow: auto;
+}
+
+.settings-content {
+  padding: 24px;
+  max-width: 600px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.settings-section {
+  background: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 8px;
+  padding: 24px;
+}
+
+.settings-section-title {
+  margin: 0 0 24px 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.settings-group {
+  margin-bottom: 32px;
+}
+
+.settings-group:last-child {
+  margin-bottom: 0;
+}
+
+.settings-label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #999999;
+}
+
+.settings-options {
+  display: flex;
+  gap: 8px;
+}
+
+.settings-option {
+  flex: 1;
+  padding: 12px 16px;
+  background: #0d0d0d;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  color: #999999;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-family: inherit;
+}
+
+.settings-option:hover {
+  background: #1a1a1a;
+  color: #ffffff;
+  border-color: #444444;
+}
+
+.settings-option.active {
+  background: #00d4ff;
+  color: #000000;
+  border-color: #00d4ff;
+}
+
+.settings-preview {
+  margin-top: 32px;
+  padding-top: 32px;
+  border-top: 1px solid #333333;
+}
+
+.preview-box {
+  background: #0d0d0d;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  padding: 16px;
+  font-family: inherit;
+}
+
+.preview-box p {
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+.preview-box p:last-child {
+  margin-bottom: 0;
+}
+
+/* Font family variations */
+.font-courier {
+  font-family: 'Courier New', Courier, monospace;
+}
+
+.font-consolas {
+  font-family: Consolas, 'Courier New', monospace;
+}
+
+.font-monaco {
+  font-family: Monaco, 'Courier New', monospace;
+}
+
+/* Font size variations */
+.text-small .settings-section-title {
+  font-size: 16px;
+}
+
+.text-small .settings-label {
+  font-size: 10px;
+}
+
+.text-small .settings-option {
+  font-size: 11px;
+  padding: 10px 14px;
+}
+
+.text-small .preview-box {
+  font-size: 11px;
+}
+
+.text-large .settings-section-title {
+  font-size: 20px;
+}
+
+.text-large .settings-label {
+  font-size: 13px;
+}
+
+.text-large .settings-option {
+  font-size: 14px;
+  padding: 14px 18px;
+}
+
+.text-large .preview-box {
+  font-size: 14px;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .settings-content {
+    padding: 16px;
+  }
+  
+  .settings-section {
+    padding: 16px;
+  }
+  
+  .settings-options {
+    flex-direction: column;
+  }
+  
+  .settings-option {
+    width: 100%;
+  }
+}

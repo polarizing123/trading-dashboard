@@ -1,0 +1,70 @@
+export interface Position {
+  asset_id: string;
+  symbol: string;
+  exchange: string;
+  asset_class: string;
+  asset_marginable: boolean;
+  qty: string;
+  avg_entry_price: string;
+  side: 'long' | 'short';
+  market_value: string;
+  cost_basis: string;
+  unrealized_pl: string;
+  unrealized_plpc: string;
+  unrealized_intraday_pl: string;
+  unrealized_intraday_plpc: string;
+  current_price: string;
+  lastday_price: string;
+  change_today: string;
+  swap_rate?: string;
+  avg_entry_swap_rate?: string;
+  usd?: USDPosition;
+}
+
+export interface USDPosition {
+  avg_entry_price: string;
+  market_value: string;
+  cost_basis: string;
+  unrealized_pl: string;
+  unrealized_plpc: string;
+  unrealized_intraday_pl: string;
+  unrealized_intraday_plpc: string;
+  current_price: string;
+  lastday_price: string;
+  change_today: string;
+}
+
+export interface ClosePositionResponse {
+  id: string;
+  client_order_id: string;
+  created_at: string;
+  updated_at: string;
+  submitted_at: string;
+  filled_at?: string;
+  expired_at?: string;
+  canceled_at?: string;
+  failed_at?: string;
+  replaced_at?: string;
+  replaced_by?: string;
+  replaces?: string;
+  asset_id: string;
+  symbol: string;
+  asset_class: string;
+  notional?: string;
+  qty?: string;
+  filled_qty: string;
+  filled_avg_price?: string;
+  order_class: string;
+  order_type: string;
+  type: string;
+  side: string;
+  time_in_force: string;
+  limit_price?: string;
+  stop_price?: string;
+  status: string;
+  extended_hours: boolean;
+  legs?: any[];
+  trail_percent?: string;
+  trail_price?: string;
+  hwm?: string;
+}

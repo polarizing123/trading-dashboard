@@ -1,0 +1,296 @@
+/* Import common loading styles */
+@import '../../common-loading.css';
+
+.news-module-content {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Allow natural scrolling on mobile */
+@media (max-width: 768px) {
+  .news-module-content {
+    overflow: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+/* News Controls */
+.news-controls {
+  padding: 8px 12px;
+  background: #0a0a0a;
+  border-bottom: 1px solid #333333;
+  flex-shrink: 0;
+}
+
+.news-summary {
+  font-size: 13px;
+  color: #999999;
+}
+
+.market-hours-summary {
+  color: #666666;
+}
+
+/* News Items Container */
+.news-items {
+  flex: 1;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* On mobile, let parent handle scroll */
+@media (max-width: 768px) {
+  .news-items {
+    overflow-y: visible;
+    height: auto;
+  }
+}
+
+.news-item {
+  background: #1a1a1a;
+  border: 1px solid #333333;
+  border-radius: 4px;
+  padding: 10px 12px;
+}
+
+.news-item-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 12px;
+  color: #999999;
+}
+
+.news-item-time {
+  color: #00ff00;
+  font-weight: bold;
+}
+
+.news-item-date {
+  color: #666666;
+}
+
+.news-item-headline {
+  margin: 0 0 4px 0;
+  font-size: 14px;
+  color: #ffffff;
+  line-height: 1.3;
+}
+
+.news-item-headline.clickable {
+  cursor: pointer;
+}
+
+.news-item-author {
+  font-size: 12px;
+  color: #999999;
+  margin-bottom: 6px;
+}
+
+.news-item-summary {
+  color: #cccccc;
+  font-size: 13px;
+  line-height: 1.4;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.news-item-summary.expanded {
+  -webkit-line-clamp: unset;
+}
+
+.news-item-content {
+  color: #cccccc;
+  font-size: 13px;
+  line-height: 1.5;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid #333333;
+  cursor: default;
+}
+
+/* HTML Content Styling */
+.news-item-content p {
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+}
+
+.news-item-content p:last-child {
+  margin-bottom: 0;
+}
+
+.news-item-content ul,
+.news-item-content ol {
+  margin: 0 0 8px 0;
+  padding-left: 20px;
+}
+
+.news-item-content li {
+  margin-bottom: 4px;
+}
+
+.news-item-content strong,
+.news-item-content b {
+  color: #ffffff;
+  font-weight: bold;
+}
+
+.news-item-content em,
+.news-item-content i {
+  font-style: italic;
+}
+
+.news-item-content blockquote {
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 3px solid #444444;
+  color: #999999;
+}
+
+.news-item-content a {
+  color: #00ff00;
+  text-decoration: none;
+}
+
+
+
+
+/* Market Hours Badge */
+.market-hours-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-left: 6px;
+  border-radius: 2px;
+  font-size: 10px;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.market-hours-badge.pre-market {
+  background: #1a4d1a;
+  color: #00ff00;
+}
+
+.market-hours-badge.regular-hours {
+  background: #1a1a4d;
+  color: #4d94ff;
+}
+
+.market-hours-badge.after-hours {
+  background: #4d1a1a;
+  color: #ff4d4d;
+}
+
+.market-hours-badge.non-trading {
+  background: #333333;
+  color: #999999;
+}
+
+/* Error and Loading States */
+.module-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+  color: #666666;
+}
+
+.module-placeholder h4 {
+  color: #ffffff;
+  font-size: 20px;
+  margin: 0 0 12px 0;
+}
+
+.module-placeholder p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.module-placeholder.error h4 {
+  color: #ff4d4d;
+}
+
+.retry-btn {
+  margin-top: 16px;
+  background: #333333;
+  border: 1px solid #555555;
+  color: #ffffff;
+  padding: 8px 16px;
+  border-radius: 4px;
+  font-size: 13px;
+  font-family: inherit;
+}
+
+/* Font size adjustments */
+.text-small .news-item-header {
+  font-size: 11px;
+}
+
+.text-small .news-item-headline {
+  font-size: 12px;
+}
+
+.text-small .news-item-author {
+  font-size: 11px;
+}
+
+.text-small .news-item-summary,
+.text-small .news-item-content {
+  font-size: 11px;
+}
+
+
+.text-large .news-item-header {
+  font-size: 13px;
+}
+
+.text-large .news-item-headline {
+  font-size: 16px;
+}
+
+.text-large .news-item-author {
+  font-size: 13px;
+}
+
+.text-large .news-item-summary,
+.text-large .news-item-content {
+  font-size: 14px;
+}
+
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+  .news-controls {
+    padding: 6px 8px;
+  }
+
+  .news-items {
+    padding: 6px;
+    gap: 6px;
+  }
+
+  .news-item {
+    padding: 8px;
+  }
+
+  /* Removed mobile-specific font size for headlines */
+
+
+
+  .market-hours-badge {
+    display: block;
+    margin: 4px 0 0 0;
+    width: fit-content;
+  }
+}

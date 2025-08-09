@@ -1,0 +1,156 @@
+.max-loss-slider {
+  position: relative;
+  padding: 8px 0;
+  user-select: none;
+  min-width: 200px;
+}
+
+.max-loss-slider.compact {
+  padding: 4px 0;
+  min-width: 120px;
+}
+
+.slider-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.current-value {
+  color: #00ff00;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: 'Courier New', Courier, monospace;
+  min-width: 40px;
+  text-align: right;
+}
+
+.slider-track {
+  position: relative;
+  height: 6px;
+  background: #1a1a1a;
+  border-radius: 3px;
+  margin: 0;
+  flex: 1;
+}
+
+.slider-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: #00ff00;
+  border-radius: 2px;
+  transition: width 0.2s ease;
+}
+
+.slider-segment {
+  position: absolute;
+  top: -5px;
+  transform: translateX(-50%);
+  cursor: pointer;
+  padding: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.segment-marker {
+  width: 16px;
+  height: 16px;
+  background: #333333;
+  border: 2px solid #1a1a1a;
+  border-radius: 50%;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.max-loss-slider.compact .segment-marker {
+  width: 12px;
+  height: 12px;
+}
+
+.slider-segment.active .segment-marker {
+  background: #00ff00;
+  border-color: #00cc00;
+  transform: scale(1.1);
+}
+
+.slider-segment:hover .segment-marker {
+  transform: scale(1.2);
+  border-color: #666666;
+}
+
+.slider-segment.active:hover .segment-marker {
+  border-color: #00ff00;
+}
+
+.segment-label {
+  font-size: 10px;
+  color: #666666;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+  margin-top: 2px;
+  opacity: 0;
+  transform: scale(0.8);
+}
+
+.max-loss-slider.compact .segment-label {
+  font-size: 9px;
+}
+
+/* Only show active label and adjacent labels on hover */
+.slider-segment.active .segment-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.max-loss-slider:hover .segment-label {
+  opacity: 0.5;
+  transform: scale(0.9);
+}
+
+.max-loss-slider:hover .slider-segment.active .segment-label,
+.max-loss-slider:hover .slider-segment:hover .segment-label {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.slider-segment.active .segment-label {
+  color: #00ff00;
+  font-weight: 600;
+}
+
+.slider-segment:hover .segment-label {
+  color: #999999;
+}
+
+/* Show first and last labels always in compact mode */
+.max-loss-slider.compact .slider-segment:first-child .segment-label,
+.max-loss-slider.compact .slider-segment:last-child .segment-label {
+  opacity: 0.6;
+  transform: scale(0.9);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .segment-marker {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .max-loss-slider.compact .segment-marker {
+    width: 10px;
+    height: 10px;
+  }
+  
+  .segment-label {
+    font-size: 9px;
+  }
+  
+  .max-loss-slider.compact .segment-label {
+    font-size: 8px;
+  }
+}
